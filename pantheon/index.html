@@ -219,6 +219,12 @@
   body.handy #t-schild.da { display: flex; }
   /* Heldenwahl */
   #m-helden { width: min(1180px, 96vw); }
+  #z-codebox { display: none; margin: 6px 0 10px; } #m-zusammen.verbunden #z-codebox:has(#z-code:not(:empty)) { display: block; }
+  #z-codebox span { display: block; font-size: 12px; letter-spacing: .2em; opacity: .7; text-transform: uppercase; }
+  #z-code { display: block; font-size: 46px; letter-spacing: .18em; color: var(--gelb); user-select: all; }
+  #z-link { display: block; font-size: 11px; opacity: .65; user-select: all; word-break: break-all; }
+  #z-eingabe { flex: 1; min-width: 0; font: bold 22px/1 inherit; letter-spacing: .2em; text-transform: uppercase; padding: 8px 10px; background: rgba(0,0,0,.45); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 4px; }
+  #z-status { min-height: 1.4em; margin: 8px 0; font-size: 14px; opacity: .9; }
   body.fokus .nicht-fokus { display: none !important; }
   #karten { display: flex; gap: clamp(10px, 1.6vw, 22px); overflow-x: auto; padding: 6px 4px 14px; scroll-snap-type: x mandatory; touch-action: pan-x pan-y; }
   .heldkarte { --farbe: #3fd0ff; position: relative; flex: 1 0 min(300px, 78vw); scroll-snap-align: center; text-align: left; border: 3px solid var(--tinte); padding: 0; color: var(--papier); background: #10131b; box-shadow: 6px 6px 0 var(--tinte); transform: skewX(-4deg); transition: transform 0.12s, box-shadow 0.12s; overflow: hidden; cursor: pointer; }
@@ -555,10 +561,21 @@
     <button class="haupt" data-a="kampagne"><b>Campaign</b><small id="i-kampagne">The story of Funke and the Steel Legion</small></button>
     <button id="b-held" class="nicht-fokus" data-a="helden"><b>Hero: <span id="i-held">Funke</span></b><small id="i-held-klein">Choose from three heroes</small></button>
     <button data-a="platz"><b>Empty Plaza</b><small>Feel test: one Walker at a time</small></button>
+    <button class="nicht-fokus" data-a="zusammen"><b>Play Together</b><small>Two players: Funke hosts, Volta joins with a code</small></button>
     <button class="nicht-fokus" data-a="wellen"><b>Wave Mode</b><small id="i-wellen">Hold the city as long as you can</small></button>
     <button class="nicht-fokus" data-a="frei"><b>Free Roam</b><small>The city without robots</small></button>
     <button class="nicht-fokus" data-a="stadt" id="b-stadt"><b id="i-stadt">Lighthaven (greybox)</b><small id="i-stadt-klein">The new city, grey and walkable</small></button>
     <button class="klein" data-a="einstellungen"><b>Settings</b></button>
+  </nav>
+  <nav class="tafel" id="m-zusammen">
+    <h2>Play together</h2>
+    <button class="haupt" data-a="wirt"><b>Host a game</b><small>You play Funke and lead the mission</small></button>
+    <div id="z-codebox"><span>Your code</span><b id="z-code"></b><small id="z-link"></small></div>
+    <div class="reihe"><label for="z-eingabe">Code</label><input id="z-eingabe" maxlength="8" autocomplete="off" spellcheck="false" placeholder="ABCDE"></div>
+    <button data-a="beitreten"><b>Join with code</b><small>You play Volta</small></button>
+    <div id="z-status"></div>
+    <button class="klein" data-a="trennen"><b>Leave</b></button>
+    <button class="klein" data-a="zurueck"><b>Back</b></button>
   </nav>
   <nav class="tafel" id="m-helden">
     <h2>Choose your hero</h2>
